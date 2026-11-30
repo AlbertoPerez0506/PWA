@@ -483,3 +483,662 @@
   .team-card, .about-hero::after { transition: none !important; }
   .team-card:hover { transform: none !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   BIOISLAS · Contraste consistente en modo claro y oscuro
+   Corrige componentes heredados de la paleta anterior y unifica superficies,
+   controles y estados con las variables del tema activo.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fffdf8;
+  --surface: #ffffff;
+  --surface-soft: #f3f8ef;
+  --surface-green: #e8f7dd;
+  --surface-blue: #e8f6fb;
+  --surface-violet: #f6eafa;
+  --ink: #29352c;
+  --ink-soft: #48544b;
+  --muted: #667268;
+  --muted-light: #7b887d;
+  --green: #58cc02;
+  --green-dark: #347f20;
+  --green-soft: #d7ffb8;
+  --blue: #159ed5;
+  --blue-soft: #dff4fc;
+  --yellow: #f5c84b;
+  --coral: #f17d67;
+  --line: #d8e1d6;
+  --line-strong: #b8c8b6;
+  --danger: #b83d45;
+  --accent-ink: #18310e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-violet: #302b3d;
+  --accent-ink: #14210d;
+}
+
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  background: var(--paper);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] body.map-body,
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] body.map-body {
+  color-scheme: inherit;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* Textos que antes conservaban tonos claros de la antigua interfaz oscura. */
+:root[data-theme] .game-result > p,
+:root[data-theme] .definition-list p,
+:root[data-theme] .info-card p,
+:root[data-theme] .info-card li,
+:root[data-theme] .review-item p,
+:root[data-theme] .exam-question-card p,
+:root[data-theme] .game-feedback {
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme] .game-intro ul {
+  background: var(--surface-soft) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme] .game-intro ul li {
+  color: inherit !important;
+}
+
+:root[data-theme] .definition-list article,
+:root[data-theme] .info-card,
+:root[data-theme] .review-item,
+:root[data-theme] .exam-question-card {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .definition-list strong,
+:root[data-theme] .info-card h3 {
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme] .sequence-layout > section h2,
+:root[data-theme] .module-progress .progress-copy,
+:root[data-theme] .progress-copy strong,
+:root[data-theme] .exam-nav strong,
+:root[data-theme] .exam-question h2,
+:root[data-theme] .exam-question-card h2 {
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .progress-copy span,
+:root[data-theme] .game-stat small,
+:root[data-theme] .summary-tile small,
+:root[data-theme] .exam-topline {
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .exam-topline strong {
+  color: var(--yellow) !important;
+}
+
+:root[data-theme] .hint-box {
+  background: var(--surface-blue) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme] .hangman-figure {
+  background: var(--surface-soft) !important;
+  border-color: var(--line) !important;
+}
+
+:root[data-theme] .letter-key,
+:root[data-theme] .answer-option {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .letter-key:disabled {
+  background: var(--surface-soft) !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+  opacity: 1;
+}
+
+:root[data-theme] .exam-option,
+:root[data-theme] .sequence-piece,
+:root[data-theme] .sequence-slot,
+:root[data-theme] .review-row,
+:root[data-theme] .history-row,
+:root[data-theme] .review-answer,
+:root[data-theme] .summary-tile,
+:root[data-theme] .game-stat {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .exam-option > span,
+:root[data-theme] .review-row > span,
+:root[data-theme] .history-badge,
+:root[data-theme] .slot-number {
+  background: var(--surface-green) !important;
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme] .exam-option.is-selected,
+:root[data-theme] .sequence-piece.is-selected,
+:root[data-theme] .question-dot.is-current {
+  background: var(--surface-blue) !important;
+  border-color: var(--blue) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .question-dot {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .question-dot.is-answered {
+  background: var(--surface-green) !important;
+  border-color: var(--green-dark) !important;
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme] .sequence-slot.is-filled {
+  background: var(--surface-green) !important;
+  border-color: var(--green-dark) !important;
+}
+
+:root[data-theme] .sequence-slot small,
+:root[data-theme] .review-row small,
+:root[data-theme] .review-answer p,
+:root[data-theme] .review-answer small,
+:root[data-theme] .history-info small {
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .history-info strong,
+:root[data-theme] .review-answer strong,
+:root[data-theme] .history-score {
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .exam-progress,
+:root[data-theme] .exam-progress-track {
+  background: var(--surface-soft) !important;
+  border: 1px solid var(--line) !important;
+}
+
+:root[data-theme] .locked-emblem {
+  background: var(--surface-green) !important;
+  color: var(--green-dark) !important;
+}
+
+/* Los botones conservan texto legible también sobre el verde principal. */
+:root[data-theme] .button-primary {
+  background: var(--green) !important;
+  border-color: var(--green-dark) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+:root[data-theme] .button-primary:hover:not(:disabled) {
+  background: var(--green-dark) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme] .button-secondary,
+:root[data-theme] .button:not(.button-primary):not(.button-danger):not(.button-quiet) {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .button-quiet {
+  color: var(--muted) !important;
+}
+
+:root[data-theme] .button-quiet:hover:not(:disabled) {
+  background: var(--surface-soft) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] .button-danger {
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface)) !important;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+:root[data-theme] .switch {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme] .switch[aria-checked="true"] {
+  background: var(--green) !important;
+  border-color: var(--green-dark) !important;
+}
+
+/* Modo claro: elimina restos de texto pálido sobre paneles blancos. */
+:root[data-theme="light"] .game-intro ul,
+:root[data-theme="light"] .definition-list article,
+:root[data-theme="light"] .info-card,
+:root[data-theme="light"] .review-item {
+  box-shadow: var(--shadow-soft);
+}
+
+:root[data-theme="light"] .sequence-layout > section h2 {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="light"] .game-result > p,
+:root[data-theme="light"] .definition-list p,
+:root[data-theme="light"] .game-feedback,
+:root[data-theme="light"] .game-intro ul li {
+  color: var(--ink-soft) !important;
+}
+
+/* Modo oscuro: superficies y textos de todas las vistas principales. */
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .page-shell,
+:root[data-theme="dark"] .content-panel,
+:root[data-theme="dark"] .module-card,
+:root[data-theme="dark"] .module-card[open],
+:root[data-theme="dark"] .module-card.is-done,
+:root[data-theme="dark"] .game-intro,
+:root[data-theme="dark"] .game-stat,
+:root[data-theme="dark"] .summary-tile,
+:root[data-theme="dark"] .hangman-figure,
+:root[data-theme="dark"] .exam-question,
+:root[data-theme="dark"] .exam-option,
+:root[data-theme="dark"] .letter-key,
+:root[data-theme="dark"] .sequence-piece,
+:root[data-theme="dark"] .sequence-slot,
+:root[data-theme="dark"] .review-row,
+:root[data-theme="dark"] .history-row,
+:root[data-theme="dark"] .review-answer,
+:root[data-theme="dark"] .definition-list article,
+:root[data-theme="dark"] .info-card,
+:root[data-theme="dark"] .review-item {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .module-card[open],
+:root[data-theme="dark"] .module-card.is-done,
+:root[data-theme="dark"] .game-intro,
+:root[data-theme="dark"] .module-progress {
+  background: var(--surface-soft) !important;
+}
+
+:root[data-theme="dark"] .module-card summary,
+:root[data-theme="dark"] .module-body,
+:root[data-theme="dark"] .content-panel,
+:root[data-theme="dark"] .game-result,
+:root[data-theme="dark"] .game-intro,
+:root[data-theme="dark"] .game-result h2,
+:root[data-theme="dark"] .content-panel h2,
+:root[data-theme="dark"] .content-panel h3,
+:root[data-theme="dark"] .sequence-layout > section h2,
+:root[data-theme="dark"] .module-progress .progress-copy,
+:root[data-theme="dark"] .progress-copy strong,
+:root[data-theme="dark"] .exam-question h2,
+:root[data-theme="dark"] .exam-nav strong,
+:root[data-theme="dark"] .review-answer strong,
+:root[data-theme="dark"] .history-info strong {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .content-panel p,
+:root[data-theme="dark"] .content-panel li,
+:root[data-theme="dark"] .module-body p,
+:root[data-theme="dark"] .module-body li,
+:root[data-theme="dark"] .game-intro p,
+:root[data-theme="dark"] .game-result > p,
+:root[data-theme="dark"] .game-feedback,
+:root[data-theme="dark"] .definition-list p,
+:root[data-theme="dark"] .info-card p,
+:root[data-theme="dark"] .info-card li,
+:root[data-theme="dark"] .review-answer p,
+:root[data-theme="dark"] .review-answer small,
+:root[data-theme="dark"] .review-item p,
+:root[data-theme="dark"] .progress-copy span,
+:root[data-theme="dark"] .game-stat small,
+:root[data-theme="dark"] .summary-tile small,
+:root[data-theme="dark"] .exam-topline,
+:root[data-theme="dark"] .history-info small,
+:root[data-theme="dark"] .review-row small,
+:root[data-theme="dark"] .sequence-slot small {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .definition-list strong,
+:root[data-theme="dark"] .info-card h3,
+:root[data-theme="dark"] .module-body h3,
+:root[data-theme="dark"] .module-number,
+:root[data-theme="dark"] .module-chevron,
+:root[data-theme="dark"] .history-score {
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .memory-card,
+:root[data-theme="dark"] .memory-card.is-flipped,
+:root[data-theme="dark"] .memory-card.is-matched,
+:root[data-theme="dark"] .memory-front {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .memory-card.is-flipped {
+  background: var(--surface-blue) !important;
+  border-color: var(--blue) !important;
+}
+
+:root[data-theme="dark"] .memory-card.is-matched {
+  background: var(--surface-green) !important;
+  border-color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .memory-face,
+:root[data-theme="dark"] .memory-front strong,
+:root[data-theme="dark"] .memory-name {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .memory-front small {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .memory-back {
+  background: linear-gradient(145deg, #24472c, #1e3942) !important;
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .hint-box {
+  background: var(--surface-blue) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] .letter-key:disabled {
+  background: #29372e !important;
+  border-color: var(--line) !important;
+  color: #a7b8aa !important;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .exam-option > span,
+:root[data-theme="dark"] .review-row > span,
+:root[data-theme="dark"] .history-badge,
+:root[data-theme="dark"] .slot-number {
+  background: #294333 !important;
+  color: #c4f0a8 !important;
+}
+
+:root[data-theme="dark"] .exam-option.is-selected,
+:root[data-theme="dark"] .sequence-piece.is-selected,
+:root[data-theme="dark"] .question-dot.is-current {
+  background: #203944 !important;
+  border-color: var(--blue) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .sequence-slot.is-filled {
+  background: #203b2a !important;
+  border-color: #4c8050 !important;
+}
+
+:root[data-theme="dark"] .question-dot {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] .question-dot.is-answered {
+  background: #294333 !important;
+  border-color: #6a9e54 !important;
+  color: #d2f5bd !important;
+}
+
+:root[data-theme="dark"] .review-answer.is-right {
+  background: #203b2a !important;
+  border-color: #4c8050 !important;
+}
+
+:root[data-theme="dark"] .review-answer.is-wrong {
+  background: #40282a !important;
+  border-color: #875054 !important;
+}
+
+:root[data-theme="dark"] .exam-progress,
+:root[data-theme="dark"] .exam-progress-track {
+  background: #2a3c30 !important;
+  border-color: var(--line) !important;
+}
+
+/* Mapa, barra inferior y tarjetas laterales. */
+:root[data-theme="dark"] .island-map-panel {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] .map-island-count,
+:root[data-theme="dark"] .island-status {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] .island-node.is-available .island-status {
+  color: #b9ed9b !important;
+  border-color: #5b8b4a !important;
+}
+
+:root[data-theme="dark"] .island-node.is-completed .island-status {
+  color: #9fe0f6 !important;
+  border-color: #47798a !important;
+}
+
+:root[data-theme="dark"] .island-number,
+:root[data-theme="dark"] .island-label strong,
+:root[data-theme="dark"] .map-panel-heading h2,
+:root[data-theme="dark"] .side-card-heading h2,
+:root[data-theme="dark"] .streak-card h2,
+:root[data-theme="dark"] .progress-breakdown strong,
+:root[data-theme="dark"] .side-link-card strong {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .map-bottom-note,
+:root[data-theme="dark"] .learning-marquee-track,
+:root[data-theme="dark"] .legend-item,
+:root[data-theme="dark"] .progress-breakdown > div span:nth-child(2),
+:root[data-theme="dark"] .side-link-card small {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .side-progress-card,
+:root[data-theme="dark"] .streak-card,
+:root[data-theme="dark"] .side-link-card,
+:root[data-theme="dark"] .map-intro-progress,
+:root[data-theme="dark"] .stat-pill,
+:root[data-theme="dark"] .map-island-count {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .streak-card > p,
+:root[data-theme="dark"] .streak-record,
+:root[data-theme="dark"] .streak-main span,
+:root[data-theme="dark"] .streak-record strong {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .streak-main strong {
+  color: var(--yellow) !important;
+}
+
+:root[data-theme="dark"] .progress-breakdown > div {
+  background: var(--surface-soft) !important;
+}
+
+:root[data-theme="dark"] .side-link-icon {
+  background: var(--surface-blue) !important;
+  color: var(--blue) !important;
+}
+
+:root[data-theme="dark"] .creators-link .side-link-icon {
+  background: var(--surface-violet) !important;
+  color: #d4b5ef !important;
+}
+
+:root[data-theme="dark"] .bottom-nav {
+  background: rgba(16, 25, 20, .97) !important;
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .bottom-nav-link {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .bottom-nav-link.active,
+:root[data-theme="dark"] .bottom-nav-link:hover {
+  background: var(--surface-green) !important;
+  color: #c3f19e !important;
+}
+
+/* Onboarding y presentación del equipo. */
+:root[data-theme="dark"] .onboarding-screen,
+:root[data-theme="dark"] .welcome-screen {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .onboarding-shell {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] .onboarding-visual {
+  background: linear-gradient(145deg, #1b3024, #1b3440) !important;
+}
+
+:root[data-theme="dark"] .onboarding-image-frame {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] .mascot-speech,
+:root[data-theme="dark"] .mascot-speech::before {
+  background: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .mascot-speech p,
+:root[data-theme="dark"] .onboarding-benefits span,
+:root[data-theme="dark"] .onboarding-content h1,
+:root[data-theme="dark"] .onboarding-note {
+  color: var(--ink-soft) !important;
+}
+
+:root[data-theme="dark"] .speech-name,
+:root[data-theme="dark"] .onboarding-kicker {
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .onboarding-kicker span:last-child {
+  color: var(--muted) !important;
+}
+
+:root[data-theme="dark"] .about-hero {
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] .about-hero-badge,
+:root[data-theme="dark"] .team-stack span {
+  background: var(--surface-soft) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .team-card,
+:root[data-theme="dark"] .team-note,
+:root[data-theme="dark"] .about-metric {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .team-lead {
+  background: linear-gradient(145deg, #1c3021, #1a2921) !important;
+  border-color: #52794a !important;
+}
+
+:root[data-theme="dark"] .team-note {
+  background: linear-gradient(145deg, #1d3027, #1b2e37) !important;
+}
+
+:root[data-theme="dark"] .team-avatar {
+  background: var(--surface-green) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .team-role,
+:root[data-theme="dark"] .about-footer > span {
+  color: var(--green-dark) !important;
+}
+
+:root[data-theme="dark"] .about-footer {
+  border-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] .about-footer > p,
+:root[data-theme="dark"] .about-symbol small {
+  color: var(--muted) !important;
+}
+
+/* Foco visible y campos nativos coherentes con el esquema elegido. */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  color-scheme: dark;
+  background-color: var(--surface) !important;
+  border-color: var(--line-strong);
+  color: var(--ink) !important;
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+  color-scheme: light;
+  color: var(--ink) !important;
+}
+
+:root[data-theme] :is(button, a, input, textarea, select):focus-visible {
+  outline-color: var(--blue) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] *,
+  :root[data-theme] *::before,
+  :root[data-theme] *::after {
+    scroll-behavior: auto !important;
+  }
+}
