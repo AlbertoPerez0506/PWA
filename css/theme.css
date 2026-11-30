@@ -1142,3 +1142,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Contraste del botón principal al interactuar: texto claro solo sobre verde oscuro. */
+:root[data-theme="light"] .button-primary:hover:not(:disabled) {
+  background: var(--green-dark) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .button-primary:hover:not(:disabled) {
+  background: var(--green-dark) !important;
+  color: var(--accent-ink) !important;
+}
+
+/* Estado de error con superficie compatible con cada esquema. */
+:root[data-theme="dark"] .button-danger {
+  background: #40282a !important;
+  border-color: #875054 !important;
+  color: #ffb1b5 !important;
+}
