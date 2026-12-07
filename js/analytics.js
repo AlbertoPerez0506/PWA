@@ -1,8 +1,23 @@
 // BIOISLAS: eventos propios disponibles para las etiquetas de Google Tag Manager.
 (function () {
+  const measurementId = 'G-LC58EKK5VB';
   window.dataLayer = window.dataLayer || [];
 
+  window.gtag = window.gtag || function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId, { send_page_view: true });
+
+  if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(script);
+  }
+
   window.bioislasTrack = function (eventName, parameters) {
+    window.gtag('event', eventName, parameters || {});
     window.dataLayer.push({ event: eventName, ...parameters });
   };
 
