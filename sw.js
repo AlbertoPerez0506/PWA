@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bioislas-rewild-v5.1.5-ga4';
+const CACHE_NAME = 'bioislas-rewild-v5.1.6-bioislas-ga4';
 
 const APP_SHELL = [
   '/', '/index.html', '/modules.html', '/game-memorama.html', '/game-terms.html', '/game-sequence.html',
