@@ -1,6 +1,6 @@
 // BIOISLAS: eventos propios disponibles para las etiquetas de Google Tag Manager.
 (function () {
-  const measurementId = 'G-LC58EKK5VB';
+  const measurementId = 'G-1MMZSQE391';
   window.dataLayer = window.dataLayer || [];
 
   window.gtag = window.gtag || function () {
