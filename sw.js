@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bioislas-rewild-v5.1.3';
+const CACHE_NAME = 'bioislas-rewild-v5.1.4-gtm';
 
 const APP_SHELL = [
   '/', '/index.html', '/modules.html', '/game-memorama.html', '/game-terms.html', '/game-sequence.html',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   '/manifest.webmanifest', '/css/styles.css', '/css/experience.css', '/css/theme.css',
   '/js/app.js', '/js/audio.js', '/js/db.js', '/js/map.js', '/js/content.js', '/js/modules.js',
   '/js/data.js', '/js/game-guard.js', '/js/game-memorama.js', '/js/game-terms.js', '/js/game-sequence.js',
-  '/js/exam.js', '/js/results.js', '/js/settings.js', '/js/notifications.js', '/js/experience.js', '/js/theme.js',
+  '/js/exam.js', '/js/results.js', '/js/settings.js', '/js/notifications.js', '/js/experience.js', '/js/theme.js', '/js/analytics.js',
   '/assets/images/app-icon.svg', '/assets/images/app-icon-maskable.svg',
   '/assets/images/app-icon-192.png', '/assets/images/app-icon-512.png', '/assets/images/app-icon-maskable-512.png',
   '/assets/images/mascot.svg',
